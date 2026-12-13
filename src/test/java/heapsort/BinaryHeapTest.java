@@ -234,7 +234,7 @@ class BinaryHeapTest {
 
     private static <E> void assertMaxHeap(HeapSort.BinaryHeap<E> heap) {
         for (int i = 1; i < heap.heapSize; i++) {
-            assertFalse(heap.greater(i, heap.parent(i)), //borrar heap.parent(i) i posar (i/2)-1
+            assertFalse(heap.greater(i, (i-1)/2), //hi havia heap.parent(i) i en comptes de (i-1)/2
                     "la posició " + i + " és més gran que el seu pare");
         }
     }
