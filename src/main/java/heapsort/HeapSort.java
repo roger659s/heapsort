@@ -36,7 +36,7 @@ public class HeapSort {
 
         void heapify() {
             heapSize = elements.length;
-            for (int i = heapSize / 2 - 1; i >= 0; i--) {
+            for (int i = parent(heapSize - 1); i >= 0; i--) {
                 siftDown(i);
             }
         }
@@ -78,12 +78,13 @@ public class HeapSort {
         int right(int index){
             return 2 * index + 2;
         }
-        /*int parent(int index){
+        int parent(int index){
             return (index - 1) / 2;
         }
-        boolean hasParent(int index){
+        /*boolean hasParent(int index){
             return index != 0;
-        }*/
+        } No cal usar-se finalment
+         */
         boolean hasLeft(int index){
             return left(index) < heapSize;
         }

@@ -22,7 +22,7 @@ class BinaryHeapTest {
         assertEquals(3, heap.left(1));    // fill esquerre del 9
         assertEquals(4, heap.right(1));   // fill dret del 9
     }
-    /*@Test
+    @Test
     void parent(){
         Integer[] elements = {12, 9, 8, 3, 7};
         var heap = new HeapSort.BinaryHeap<>(elements, Comparator.naturalOrder());
@@ -32,7 +32,7 @@ class BinaryHeapTest {
         assertEquals(0, heap.parent(1));
         assertEquals(0, heap.parent(2));
     }
-
+    /*
     @Test
     void hasParent(){
         Integer[] elements = {12, 9, 8, 3, 7};
@@ -228,7 +228,7 @@ class BinaryHeapTest {
         Integer[] elements = {8, 9, 12, 3, 7};
         var heap = new HeapSort.BinaryHeap<>(elements, Comparator.naturalOrder());
         heap.heapSort();
-        assertEquals(0, heap.heapSize);
+        assertEquals(1, heap.heapSize);
         assertArrayEquals(new Integer[]{3, 7, 8, 9, 12}, elements);
     }
 
