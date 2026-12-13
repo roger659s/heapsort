@@ -22,7 +22,7 @@ class BinaryHeapTest {
         assertEquals(3, heap.left(1));    // fill esquerre del 9
         assertEquals(4, heap.right(1));   // fill dret del 9
     }
-    @Test
+    /*@Test
     void parent(){
         Integer[] elements = {12, 9, 8, 3, 7};
         var heap = new HeapSort.BinaryHeap<>(elements, Comparator.naturalOrder());
@@ -43,7 +43,7 @@ class BinaryHeapTest {
         assertTrue(heap.hasParent(3));
         assertTrue(heap.hasParent(4));
         assertFalse(heap.hasParent(0));
-    }
+    }*/
 
     @Test
     void hasLeft(){
@@ -234,7 +234,7 @@ class BinaryHeapTest {
 
     private static <E> void assertMaxHeap(HeapSort.BinaryHeap<E> heap) {
         for (int i = 1; i < heap.heapSize; i++) {
-            assertFalse(heap.greater(i, heap.parent(i)),
+            assertFalse(heap.greater(i, heap.parent(i)), //borrar heap.parent(i) i posar (i/2)-1
                     "la posició " + i + " és més gran que el seu pare");
         }
     }

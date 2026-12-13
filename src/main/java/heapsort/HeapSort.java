@@ -1,8 +1,11 @@
 package heapsort;
 import java.util.Comparator;
-public class HeapSort<E> {
+public class HeapSort {
     public static <E> void sort(
             E[] elements, Comparator<? super E> cmp) {
+        if (elements == null || elements.length <= 1) {
+            return;
+        }
         new BinaryHeap<>(elements, cmp).heapSort();
     }
     public static <E extends Comparable<? super E>> void sort(
@@ -20,7 +23,7 @@ public class HeapSort<E> {
         }
         void heapSort() {
             heapify();
-            while (heapSize > 0) {
+            while (heapSize > 1) {
                 moveMaxToSuffix();
             }
         }
@@ -51,11 +54,11 @@ public class HeapSort<E> {
         }
 
         int biggerChild(int index) {
-            int bigger = left(index);
-            if (hasRight(index) && greater(right(index), bigger)) {
-                bigger = right(index);
+            int biggerIndex = left(index);
+            if (hasRight(index) && greater(right(index), biggerIndex)) {
+                biggerIndex = right(index);
             }
-            return bigger;
+            return biggerIndex;
         }
 
         boolean greater(int i, int j) {
@@ -75,12 +78,12 @@ public class HeapSort<E> {
         int right(int index){
             return 2 * index + 2;
         }
-        int parent(int index){
+        /*int parent(int index){
             return (index - 1) / 2;
         }
         boolean hasParent(int index){
             return index != 0;
-        }
+        }*/
         boolean hasLeft(int index){
             return left(index) < heapSize;
         }
