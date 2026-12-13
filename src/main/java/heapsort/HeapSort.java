@@ -18,10 +18,59 @@ public class HeapSort<E> {
             this.comparator = comparator;
             this.heapSize = 0;
         }
-        void heapSort() {  }
+        void heapSort() {
+            heapify();
+            while (heapSize > 0) {
+                moveMaxToSuffix();
+            }
+        }
+
+        void moveMaxToSuffix() {
+            heapSize--;
+            swap(0, heapSize);
+            siftDown(0);
+        }
+
+        void heapify() {
+            heapSize = elements.length;
+            for (int i = heapSize / 2 - 1; i >= 0; i--) {
+                siftDown(i);
+            }
+        }
+
+        void siftDown(int index) {
+            int current = index;
+            while (hasLeft(current)) {
+                int child = biggerChild(current);
+                if (!greater(child, current)) {
+                    return;     // ja és més gran o igual que els fills: fet
+                }
+                swap(current, child);
+                current = child;
+            }
+        }
+
+        int biggerChild(int index) {
+            int bigger = left(index);
+            if (hasRight(index) && greater(right(index), bigger)) {
+                bigger = right(index);
+            }
+            return bigger;
+        }
+
+        boolean greater(int i, int j) {
+            return comparator.compare(elements[i], elements[j]) > 0;
+        }
+
+        void swap(int i, int j) {
+            E tmp = elements[i];
+            elements[i] = elements[j];
+            elements[j] = tmp;
+        }
+
 
         int left(int index){
-            return 2 * index + 1;  // amb aquesta forma podem saber el index del fill esquerra
+            return 2 * index + 1;
         }
         int right(int index){
             return 2 * index + 2;
