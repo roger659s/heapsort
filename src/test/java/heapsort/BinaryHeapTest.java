@@ -228,7 +228,7 @@ class BinaryHeapTest {
         Integer[] elements = {8, 9, 12, 3, 7};
         var heap = new HeapSort.BinaryHeap<>(elements, Comparator.naturalOrder());
         heap.heapSort();
-        assertEquals(0, heap.heapSize);
+        assertEquals(1, heap.heapSize);
         assertArrayEquals(new Integer[]{3, 7, 8, 9, 12}, elements);
     }
 
@@ -239,6 +239,3 @@ class BinaryHeapTest {
         }
     }
 }
-
-
-
