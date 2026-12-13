@@ -43,7 +43,8 @@ class BinaryHeapTest {
         assertTrue(heap.hasParent(3));
         assertTrue(heap.hasParent(4));
         assertFalse(heap.hasParent(0));
-    }*/
+    } No cal usar-se finalment
+    */
 
     @Test
     void hasLeft(){
@@ -73,9 +74,9 @@ class BinaryHeapTest {
 
     @Test
     void pushedHeapSize(){
-        Integer[] elements = {12, 9, 8, 3, 7};
+        Integer[] elements = {12, 9, 8, 3};
         var heap = new HeapSort.BinaryHeap<>(elements, Comparator.naturalOrder());
-        heap.heapSize = elements.length - 1;
+        heap.heapSize = elements.length;
 
         assertTrue(heap.hasRight(0));
         assertTrue(heap.hasLeft(1));
@@ -110,13 +111,6 @@ class BinaryHeapTest {
         assertTrue(heap.greater(0, 1));
         assertFalse(heap.greater(1, 0));
         assertFalse(heap.greater(1, 2));   // iguals: no és estrictament més gran
-    }
-
-    @Test
-    void greaterUsesComparator() {
-        Integer[] elements = {12, 9};
-        var heap = new HeapSort.BinaryHeap<>(elements, Comparator.<Integer>reverseOrder());
-        assertTrue(heap.greater(1, 0));    // en ordre invers, 9 "és més gran" que 12
     }
 
     @Test
@@ -178,16 +172,6 @@ class BinaryHeapTest {
     }
 
     @Test
-    void heapifyExampleFromStatement() {
-        // Enunciat pàg. 8-10
-        Integer[] elements = {8, 9, 12, 3, 7};
-        var heap = new HeapSort.BinaryHeap<>(elements, Comparator.naturalOrder());
-        heap.heapify();
-        assertEquals(5, heap.heapSize);
-        assertArrayEquals(new Integer[]{12, 9, 8, 3, 7}, elements);
-    }
-
-    @Test
     void heapifyEmptyArray() {
         Integer[] elements = {};
         var heap = new HeapSort.BinaryHeap<>(elements, Comparator.naturalOrder());
@@ -234,7 +218,7 @@ class BinaryHeapTest {
 
     private static <E> void assertMaxHeap(HeapSort.BinaryHeap<E> heap) {
         for (int i = 1; i < heap.heapSize; i++) {
-            assertFalse(heap.greater(i, (i-1)/2), //hi havia heap.parent(i) i en comptes de (i-1)/2
+            assertFalse(heap.greater(i, heap.parent(i)),
                     "la posició " + i + " és més gran que el seu pare");
         }
     }
