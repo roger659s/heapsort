@@ -239,6 +239,3 @@ class BinaryHeapTest {
         }
     }
 }
-
-
-
